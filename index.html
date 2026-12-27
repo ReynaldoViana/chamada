@@ -3,42 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chamada</title>
+<title>Chamada Escolar</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--tx:#17213a;--line:#d8deeb;--ac:#2947a9;--p:#1d7a46;--f:#b3261e;--fr:#8a5a00}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10162a;--card:#19213a;--tx:#e8ecf7;--line:#303a5a;--ac:#6f8cf0}}
-body{margin:0 auto;max-width:640px;padding:16px;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
-button,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--tx)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar select{flex:1}
-li{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
-ul{list-style:none;padding:0}li span{flex:1}li small{display:block;opacity:.7}
-li button{min-width:46px;font-weight:700}
-.on.P{background:var(--p);color:#fff}.on.F{background:var(--f);color:#fff}.on.Fr{background:var(--fr);color:#fff}
-[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0e1320;--s:#161d2e;--s2:#1e2740;--line:#2b3654;--tx:#e9edf8;--mu:#97a3c0;--ac:#5b83f7;--P:#35b877;--F:#ef6a6a;--Fr:#e0a83a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:920px;margin:auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--s)}
+header .w{display:flex;align-items:center;gap:12px;padding-block:14px}
+header svg{width:40px;height:40px;padding:9px;border-radius:10px;background:var(--ac);color:#fff}
+h1{font-size:1.15rem;margin:0}header p{margin:0;color:var(--mu);font-size:.85rem}
+#sync{margin-left:auto;font-size:.8rem;color:var(--mu)}
+button,select,input{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px}
+button{cursor:pointer;transition:background .15s,transform .1s}button:hover{border-color:var(--ac)}button:active{transform:scale(.96)}
+button:disabled,select:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);border-color:var(--ac);color:#0b1020;font-weight:600}
+#login{text-align:center;padding-top:18vh}
+.painel{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:20px 0}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--mu)}select{width:100%;color:var(--tx)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--mu);font-size:.85rem}
+.card b{display:block;font-size:1.9rem;line-height:1.2;color:var(--c)}.card i{font-style:normal;color:var(--c);margin-right:6px}
+#progresso{color:var(--mu);font-size:.85rem}
+ul{list-style:none;margin:0;padding:0;background:var(--s);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+li{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+li:last-child{border:0}.n{color:var(--mu);font-size:.85rem}.nome{font-weight:500;overflow-wrap:anywhere}
+.fal{display:block;font-size:.8rem;color:var(--mu)}.fal.tem{color:var(--F)}
+.op{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op .on{background:var(--c);border-color:var(--c);color:#0b1020;font-weight:700}
+.P{--c:var(--P)}.F{--c:var(--F)}.Fr{--c:var(--Fr)}
+.th{display:none}
+@media(min-width:720px){li{grid-template-columns:32px 1fr 100px 300px}.info{display:contents}.op{grid-column:auto}
+.th{display:grid;background:var(--s2);color:var(--mu);font-size:.85rem;padding-block:8px}}
+@media(max-width:559px){.painel{grid-template-columns:1fr}}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 32px}
+dialog{background:var(--s);color:var(--tx);border:1px solid var(--line);border-radius:14px;width:min(360px,92vw)}
+dialog::backdrop{background:#0009}dialog input{width:100%}dialog menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin:16px 0 0}
+#aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ac);border-radius:10px;padding:10px 16px;width:max-content;max-width:92vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<h1>Chamada 2027</h1>
-<button id="entrar">Entrar com Google</button>
-<main id="app" hidden>
- <div class="bar">
-  <select id="turma" aria-label="Turma"><option value="t1">Turma 9 e 10 anos</option><option value="t2">Turma 9 anos</option></select>
-  <select id="data" aria-label="Domingo"></select>
+<header><div class="w">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+ <div><h1>Chamada Escolar</h1><p>Ano letivo 2027</p></div>
+ <span id="sync" aria-live="polite"></span>
+</div></header>
+<div id="login" class="w"><p>Entre para registrar a frequência.</p><button id="entrar" class="pri">Entrar com Google</button></div>
+<main id="app" class="w" hidden>
+ <div class="painel">
+  <label>Turma<select id="turma"><option value="t1">Turma 9 e 10 anos</option><option value="t2">Turma 9 anos</option></select></label>
+  <label>Domingo<select id="data"></select></label>
+  <button id="feriado">Marcar feriado para todos</button>
  </div>
- <div class="bar"><button id="feriado">Marcar feriado para todos</button></div>
- <p id="resumo" aria-live="polite"></p>
+ <div class="cards">
+  <div class="card P"><b id="tP">0</b><i aria-hidden="true">✓</i>Presentes</div>
+  <div class="card F"><b id="tF">0</b><i aria-hidden="true">✕</i>Faltas</div>
+  <div class="card Fr"><b id="tFr">0</b><i aria-hidden="true">☼</i>Feriado</div>
+ </div>
+ <p id="progresso" aria-live="polite"></p>
  <ul id="lista"></ul>
- <div class="bar">
+ <div class="acoes">
   <button id="csv">Exportar para Excel</button>
   <button id="novo">Adicionar aluno</button>
   <button id="imp">Importar lista</button><input id="arq" type="file" accept=".json" hidden>
  </div>
 </main>
+<dialog id="dlg"><form method="dialog"><p id="dtxt"></p><input id="dnome" aria-label="Nome do aluno">
+ <menu><button value="nao">Cancelar</button><button value="sim" class="pri">Confirmar</button></menu></form></dialog>
+<div id="aviso" role="status" hidden></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// COLE AQUI a configuração do seu projeto Firebase
 const firebaseConfig = {
   apiKey: "AIzaSyBZv1VMQPUSuKM5XfGD1-V9JY7eYhBEpkU",
   authDomain: "chamdas.firebaseapp.com",
@@ -46,8 +84,9 @@ const firebaseConfig = {
   appId: "1:756564517511:web:04372f7f43bbd43c6dce22"
 };
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.firestore();
+const auth=firebase.auth(), db=firebase.firestore(), FV=firebase.firestore.FieldValue;
 const $=id=>document.getElementById(id);
+const ROTULO={P:"Presença",F:"Falta",Fr:"Feriado"};
 const datas=[];
 for(let d=new Date(2027,1,1);d<new Date(2027,5,1);d.setDate(d.getDate()+1))
   if(d.getDay()===0) datas.push(`2027-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`);
@@ -56,45 +95,70 @@ datas.forEach(s=>$("data").add(new Option(br(s),s)));
 const hoje=new Date().toLocaleDateString("en-CA");
 $("data").value=datas.find(s=>s>=hoje)||datas.at(-1);
 
-let alunos=[], marcas={}, parar=[];
-const erro=e=>alert("Não foi possível concluir: "+e.message);
-const refT=()=>db.collection("turmas").doc($("turma").value);
-const refP=()=>db.collection("presencas").doc($("turma").value);
-
+let alunos=[], marcas={}, parar=[], pronto={}, pend={}, relogio;
+function avisar(t){ $("aviso").textContent=t; $("aviso").hidden=false; clearTimeout(relogio); relogio=setTimeout(()=>$("aviso").hidden=true,3500) }
+const erro=e=>avisar("Não foi possível concluir: "+e.message);
+const ref=c=>db.collection(c).doc($("turma").value);
+function perguntar(texto,campo){
+  $("dtxt").textContent=texto; $("dnome").hidden=!campo; $("dnome").value=""; $("dlg").returnValue="";
+  $("dlg").showModal();
+  return new Promise(r=>$("dlg").onclose=()=>r($("dlg").returnValue==="sim"&&(campo?$("dnome").value.trim():true)));
+}
 function ouvir(){
-  parar.forEach(f=>f()); alunos=[]; marcas={}; desenhar();
-  parar=[
-    refT().onSnapshot(s=>{alunos=s.data()?.alunos||[];desenhar()},erro),
-    refP().onSnapshot(s=>{marcas=s.data()||{};desenhar()},erro)
-  ];
+  parar.forEach(f=>f()); alunos=[]; marcas={}; pronto={}; pend={}; desenhar();
+  const ler=(c,usar)=>ref(c).onSnapshot({includeMetadataChanges:true},s=>{
+    usar(s.data()); pend[c]=s.metadata.hasPendingWrites; pronto[c]=true; desenhar();
+  },erro);
+  parar=[ler("turmas",d=>alunos=d?.alunos||[]), ler("presencas",d=>marcas=d||{})];
 }
 function desenhar(){
-  const dia=marcas[$("data").value]||{}, total={P:0,F:0,Fr:0};
-  $("lista").replaceChildren(...alunos.map((nome,i)=>{
-    const li=document.createElement("li"), sp=document.createElement("span"), sm=document.createElement("small");
+  const carregando=!(pronto.turmas&&pronto.presencas), dia=marcas[$("data").value]||{}, total={P:0,F:0,Fr:0};
+  const foco=document.activeElement?.dataset?.k;
+  $("lista").innerHTML='<li class="th" aria-hidden="true"><span>Nº</span><span>Nome</span><span>Faltas</span><span>Chamada</span></li>';
+  alunos.forEach((nome,i)=>{
+    const li=document.createElement("li");
+    li.innerHTML='<span class="n"></span><div class="info"><span class="nome"></span><span></span></div><div class="op" role="group"></div>';
+    const [n,info,op]=li.children, [nm,fl]=info.children;
     const faltas=datas.filter(d=>marcas[d]?.[nome]==="F").length;
-    sp.textContent=`${i+1}. ${nome}`; sm.textContent=`Faltas: ${faltas}`; sp.append(sm); li.append(sp);
+    n.textContent=i+1; nm.textContent=nome; op.setAttribute("aria-label",nome);
+    fl.textContent=faltas===1?"1 falta":faltas+" faltas"; fl.className="fal"+(faltas?" tem":"");
     if(dia[nome]) total[dia[nome]]++;
-    ["P","F","Fr"].forEach(v=>{
-      const b=document.createElement("button");
-      b.textContent=v; b.className=v+(dia[nome]===v?" on":""); b.setAttribute("aria-pressed",dia[nome]===v);
-      b.onclick=()=>salvar({[nome]:dia[nome]===v?firebase.firestore.FieldValue.delete():v});
-      li.append(b);
-    });
-    return li;
-  }));
-  $("resumo").textContent=alunos.length?`Presentes: ${total.P}, faltas: ${total.F}, feriado: ${total.Fr}`:"Nenhum aluno. Toque em Importar lista.";
+    for(const v in ROTULO){
+      const b=document.createElement("button"), on=dia[nome]===v;
+      b.textContent=v; b.className=v+(on?" on":""); b.title=ROTULO[v]; b.dataset.k=i+v;
+      b.setAttribute("aria-label",ROTULO[v]); b.setAttribute("aria-pressed",on);
+      b.onclick=()=>salvar({[nome]:on?FV.delete():v});
+      op.append(b);
+    }
+    $("lista").append(li);
+  });
+  if(foco) $("lista").querySelector(`[data-k="${foco}"]`)?.focus({preventScroll:true});
+  for(const v in total) $("t"+v).textContent=total[v];
+  const feitos=total.P+total.F+total.Fr;
+  $("progresso").textContent=carregando?"Carregando alunos…":alunos.length?`${feitos} de ${alunos.length} registrados neste domingo`:"Nenhum aluno. Toque em Importar lista.";
+  $("sync").textContent=carregando?"Carregando…":(pend.turmas||pend.presencas)?"Salvando…":"Salvo na nuvem";
+  ["feriado","csv","novo","imp"].forEach(id=>$(id).disabled=carregando);
 }
-const salvar=obj=>refP().set({[$("data").value]:obj},{merge:true}).catch(erro);
+const salvar=(obj,r=ref("presencas"),dia=$("data").value)=>r.set({[dia]:obj},{merge:true}).catch(erro);
 
-$("feriado").onclick=()=>{ if(alunos.length&&confirm("Marcar Fr para toda a turma neste domingo?")) salvar(Object.fromEntries(alunos.map(n=>[n,"Fr"]))) };
-$("novo").onclick=()=>{ const n=prompt("Nome do aluno")?.trim(); if(n) refT().set({alunos:firebase.firestore.FieldValue.arrayUnion(n)},{merge:true}).catch(erro) };
+$("feriado").onclick=async()=>{
+  if(!alunos.length) return;
+  const r=ref("presencas"), dia=$("data").value, todos=Object.fromEntries(alunos.map(n=>[n,"Fr"]));
+  if(await perguntar(`Marcar feriado para toda a turma em ${br(dia)}? Isso substitui as marcações desse dia.`)) salvar(todos,r,dia);
+};
+$("novo").onclick=async()=>{
+  const r=ref("turmas"), n=await perguntar("Nome completo do aluno",true);
+  if(!n) return;
+  if(alunos.includes(n)) return avisar("Esse aluno já está na turma.");
+  r.set({alunos:FV.arrayUnion(n)},{merge:true}).catch(erro);
+};
 $("imp").onclick=()=>$("arq").click();
 $("arq").onchange=async e=>{
   try{
     const j=JSON.parse(await e.target.files[0].text());
-    for(const t of ["t1","t2"]) await db.collection("turmas").doc(t).set({alunos:firebase.firestore.FieldValue.arrayUnion(...j[t])},{merge:true});
-    alert("Lista importada.");
+    if(!["t1","t2"].every(t=>Array.isArray(j[t])&&j[t].length)) throw new Error("arquivo de lista inválido");
+    for(const t of ["t1","t2"]) await db.collection("turmas").doc(t).set({alunos:FV.arrayUnion(...j[t])},{merge:true});
+    avisar("Lista importada.");
   }catch(x){erro(x)}
   e.target.value="";
 };
@@ -106,7 +170,7 @@ $("csv").onclick=()=>{
 };
 $("turma").onchange=ouvir; $("data").onchange=desenhar;
 $("entrar").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro);
-auth.onAuthStateChanged(u=>{ $("app").hidden=!u; $("entrar").hidden=!!u; if(u) ouvir() });
+auth.onAuthStateChanged(u=>{ $("app").hidden=!u; $("login").hidden=!!u; if(u) ouvir() });
 </script>
 </body>
 </html>
