@@ -19,7 +19,11 @@ button{cursor:pointer;transition:background .15s,transform .1s}button:hover{bord
 button:disabled,select:disabled{opacity:.5;cursor:wait}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .pri{background:var(--ac);border-color:var(--ac);color:#0b1020;font-weight:600}
-#login{text-align:center;padding-top:18vh}
+#espera{text-align:center;padding-top:30vh;color:var(--mu)}
+#form{display:grid;gap:12px;max-width:360px;margin:8vh auto;padding:24px;background:var(--s);border:1px solid var(--line);border-radius:16px;animation:surge .3s}
+#form h2,#form p{margin:0;text-align:center}#form>p{color:var(--mu);font-size:.9rem}#form input{width:100%}#form label[for]{margin-bottom:-8px}
+.senha{display:flex;gap:8px}#msg{min-height:1.4em;color:var(--F)!important}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
 .painel{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:20px 0}
 label{display:grid;gap:4px;font-size:.85rem;color:var(--mu)}select{width:100%;color:var(--tx)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -41,16 +45,27 @@ li:last-child{border:0}.n{color:var(--mu);font-size:.85rem}.nome{font-weight:500
 dialog{background:var(--s);color:var(--tx);border:1px solid var(--line);border-radius:14px;width:min(360px,92vw)}
 dialog::backdrop{background:#0009}dialog input{width:100%}dialog menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin:16px 0 0}
 #aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ac);border-radius:10px;padding:10px 16px;width:max-content;max-width:92vw}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="w">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
  <div><h1>Chamada Escolar</h1><p>Ano letivo 2027</p></div>
- <span id="sync" aria-live="polite"></span>
+ <span id="sync" aria-live="polite"></span><button id="sair" hidden>Sair</button>
 </div></header>
-<div id="login" class="w"><p>Entre para registrar a frequência.</p><button id="entrar" class="pri">Entrar com Google</button></div>
+<p id="espera" class="w" role="status">Verificando sessão…</p>
+<div id="login" class="w" hidden>
+ <form id="form">
+  <h2>Chamada Escolar</h2><p>Sistema de Gerenciamento de Frequência</p>
+  <label>Usuário<input id="usuario" autocomplete="username" autocapitalize="none" required></label>
+  <label for="senha">Senha</label>
+  <div class="senha"><input id="senha" type="password" autocomplete="current-password" required>
+   <button type="button" id="olho" aria-label="Mostrar senha" aria-pressed="false">👁</button></div>
+  <p id="msg" role="alert"></p>
+  <button id="entrar" class="pri">Entrar</button>
+ </form>
+</div>
 <main id="app" class="w" hidden>
  <div class="painel">
   <label>Turma<select id="turma"><option value="t1">Turma 9 e 10 anos</option><option value="t2">Turma 9 anos</option></select></label>
@@ -169,8 +184,30 @@ $("csv").onclick=()=>{
   a.download=`chamada-${$("turma").value}.csv`; a.click();
 };
 $("turma").onchange=ouvir; $("data").onchange=desenhar;
-$("entrar").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(erro);
-auth.onAuthStateChanged(u=>{ $("app").hidden=!u; $("login").hidden=!!u; if(u) ouvir() });
+const entrando=v=>{ $("entrar").disabled=v; $("entrar").textContent=v?"Entrando…":"Entrar" };
+$("form").onsubmit=async e=>{
+  e.preventDefault(); $("msg").textContent=""; entrando(true);
+  const u=$("usuario").value.trim().toLowerCase();
+  try{ await auth.signInWithEmailAndPassword(u+"@chamada.app",$("senha").value) }
+  catch(x){
+    $("msg").textContent=x.code==="auth/network-request-failed"?"Sem conexão. Tente novamente."
+      :x.code==="auth/too-many-requests"?"Muitas tentativas. Aguarde alguns minutos.":"Usuário ou senha incorretos.";
+  }
+  entrando(false);
+};
+$("olho").onclick=()=>{
+  const ver=$("senha").type==="password";
+  $("senha").type=ver?"text":"password";
+  $("olho").setAttribute("aria-pressed",ver); $("olho").setAttribute("aria-label",ver?"Ocultar senha":"Mostrar senha");
+};
+$("sair").onclick=()=>auth.signOut().catch(erro);
+auth.onAuthStateChanged(u=>{
+  $("espera").hidden=true; $("app").hidden=!u; $("sair").hidden=!u; $("login").hidden=!!u;
+  $("form").reset(); $("senha").type="password"; $("msg").textContent="";
+  if(u) return ouvir();
+  parar.forEach(f=>f()); parar=[]; alunos=[]; marcas={}; $("lista").replaceChildren(); $("sync").textContent="";
+  if($("dlg").open) $("dlg").close();
+});
 </script>
 </body>
 </html>
